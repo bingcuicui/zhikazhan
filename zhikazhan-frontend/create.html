@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创建卡片 · 知卡栈</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%23FCFAF5'/%3E%3Cpath d='M8 4.5h8.5V20H8z' fill='none' stroke='%235F7057' stroke-width='1.4'/%3E%3Cpath d='M10 8.5h4.5M10 12h4.5' stroke='%235F7057' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FCFAF5">
+
+<link rel="stylesheet" href="./assets/fonts/lxgw-wenkai/lxgw-wenkai.css">
+<link rel="stylesheet" href="./assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="./assets/css/style.css">
+<script src="./assets/vendor/tailwind.js"></script>
+<script src="./assets/js/tw.config.js"></script>
+<style>html{background:#FCFAF5}</style>
+</head>
+
+<body data-page="create">
+<div id="site-header"></div>
+
+<main style="max-width:920px;margin:0 auto;padding:34px 24px 80px;position:relative;z-index:1">
+
+  <!-- ================= 标题 ================= -->
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div>
+      <p class="eyebrow">新建卡片 · New Card</p>
+      <h1 class="display" style="font-size:clamp(27px,3.4vw,38px);margin-top:12px;text-wrap:balance">
+        收下你的笔记，为你折成卡片。
+      </h1>
+    </div>
+  </div>
+
+  <!-- ================= 步骤：书签 ================= -->
+  <ol class="steps" aria-label="创建步骤">
+    <li class="bm is-on"><span class="bm-no">01</span>输入材料</li>
+    <li class="bm-line" aria-hidden="true"></li>
+    <li class="bm" id="step-preview"><span class="bm-no">02</span>确认预览</li>
+  </ol>
+
+  <!-- ================= 输入 ================= -->
+  <section class="paper" style="padding:26px 26px 24px">
+
+    <!-- 名称 -->
+    <div class="field-label">
+      <label for="title-input" style="font-size:13px;color:var(--ink)">知识点名称</label>
+      <span class="field-hint">建议写得具体</span>
+    </div>
+    <input id="title-input" class="field" type="text" maxlength="48" autocomplete="off"
+           placeholder="例如：自注意力机制 / 温度与采样 / 梯度下降">
+    <p id="title-auto-note" class="field-hint" style="margin-top:6px;display:none">
+      没有填名称也可以：生成时会从原文里提取一个标题，之后随时能改。
+    </p>
+
+    <!-- 快捷：手账小纸条 -->
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px">
+      <span class="field-hint" style="margin-right:2px">试试：</span>
+      <button type="button" class="sample-note" data-sample="自注意力机制">自注意力机制</button>
+      <button type="button" class="sample-note" data-sample="RAG 检索增强生成">RAG</button>
+      <button type="button" class="sample-note" data-sample="温度与采样策略">温度与采样</button>
+      <button type="button" class="sample-note" data-sample="幻觉与事实核查">幻觉</button>
+      <button type="button" class="sample-note" data-sample="梯度下降与学习率">梯度下降</button>
+    </div>
+
+    <div class="dashed-rule" style="margin:22px 0"></div>
+
+    <!-- 分类：只能选一个；不选就归入「无分类」。标签由模型按内容生成 -->
+    <div class="field-label">
+      <span style="font-size:13px;color:var(--ink)">分类（可选）</span>
+      <span class="field-hint">只能选一个，不选就归入「无分类」；标签由 AI 按内容自动生成</span>
+    </div>
+    <div id="tag-picker" class="flex flex-wrap gap-2" role="group" aria-label="选择分类"></div>
+
+    <!-- 原文 -->
+    <div class="field-label" style="margin-top:22px">
+      <label for="text-input" style="font-size:13px;color:var(--ink)">
+        讲义 / 笔记原文
+        <span class="field-hint" style="margin-left:6px">可选</span>
+      </label>
+      <span class="field-hint" id="char-count">0 / 4000</span>
+    </div>
+    <textarea id="text-input" class="field rule-field" rows="7" maxlength="4000"
+      placeholder="粘贴课件段落、课堂笔记或板书内容。有原文时，卡片会更多依据原文，而不是模型自己的记忆。"></textarea>
+
+    <p class="field-hint" style="margin-top:9px;line-height:1.8">
+      当前版本只支持「手动输入概念」或「粘贴文本」，暂不支持上传PPT/PDF。
+    </p>
+
+    <div id="form-error" style="display:none;margin-top:12px"></div>
+
+    <div class="flex flex-wrap items-center gap-3" style="margin-top:20px">
+      <button id="generate-btn" class="btn btn-primary" style="padding:10px 22px">
+        <span id="gen-icon"></span><span id="gen-label">生成卡片</span>
+      </button>
+      <span class="field-hint" id="mode-hint"></span>
+    </div>
+  </section>
+
+  <!-- ================= 预览 ================= -->
+  <section id="result-area" style="margin-top:40px;display:none"></section>
+
+</main>
+
+<div id="site-footer"></div>
+<div class="tabbar-mount"></div>
+
+<script src="./assets/vendor/katex/katex.min.js"></script>
+<script src="./assets/js/config.js"></script>
+<script src="./assets/js/data.js"></script>
+<script src="./assets/js/store.js"></script>
+<script src="./assets/js/api.js"></script>
+<script src="./assets/js/ui.js"></script>
+<script src="./assets/js/layout.js"></script>
+<script src="./assets/js/create.js"></script>
+</body>
+</html>

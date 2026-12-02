@@ -1,0 +1,20 @@
+# —— 密钥（绝对不要提交）——
+.env
+.env.local
+*.pem
+
+# —— 运行时产物 ——
+runs/
+__pycache__/
+*.pyc
+*.pyo
+
+# —— 开发过程截图缓存，约 70MB，不入库 ——
+.shots/
+
+# —— 编辑器 / 系统文件 ——
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
