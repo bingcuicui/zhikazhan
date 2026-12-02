@@ -2,7 +2,6 @@
 
 一个把课堂讲义压成**可复习、可自测的知识卡片**的本地网站。前端是原生 HTML/CSS/JS，后端是一个 Flask 服务，接入 DeepSeek 完成「整理 → 追问 → 出题批改」三件事。
 
-课程作业项目（大规模语言模型 · 综合实践，方向三：创意网站开发）。
 
 | 首页 | 卡片库 |
 | :---: | :---: |
@@ -77,16 +76,6 @@ python app.py
 
 > `zhikazhan-backend` 与 `zhikazhan-frontend` **必须平级**：`config.py` 用 `Path(__file__).parent.parent / "zhikazhan-frontend"` 定位前端。除此之外代码里没有任何绝对路径。
 
-## 关于提示词
-
-四份提示词不是一次写完的，是九轮真实失败逼出来的：JSON 后面多一句「希望有帮助」、`\frac` 被 JSON 吃掉 `\f`、分类混进标签、选择题答错还给 45 分、题型软约束反复失效后把决定权收回程序。每一轮都是「先看到一处具体坏输出 → 判断属于提示词还是代码 → 只改一处 → 跑回归」。
-
-想直接看提示词拼装结果，不需要密钥：
-
-```bash
-cd zhikazhan-backend
-python test_prompts.py --dry-run
-```
 
 ## 说明
 
